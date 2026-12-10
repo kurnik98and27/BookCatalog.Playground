@@ -75,3 +75,5 @@ sync:
     remote: "git+https://github.com/kurnik98and27/BookCatalog.Playground.git"
 export:
     auto: true
+agent:
+    profile: conservative

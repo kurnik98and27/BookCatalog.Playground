@@ -1,128 +1,204 @@
-# Agent Instructions
+# BookCatalog – Agent Instructions
 
-This project uses **bd** (beads) for issue tracking. Run `bd prime` for full workflow context.
+## 1. Project Context
 
-> **Architecture in one line:** Issues live in a local Dolt database
-> (`.beads/dolt/`); cross-machine sync uses `bd dolt push/pull` (a
-> git-compatible protocol), stored under `refs/dolt/data` on your git
-> remote — separate from `refs/heads/*` where your code lives.
-> `.beads/issues.jsonl` is a passive export, not the wire protocol.
->
-> See [sync-concepts](https://github.com/gastownhall/beads/blob/main/docs/core-concepts/sync-concepts.md)
-> for the one-screen overview and anti-patterns (don't treat JSONL as the
-> source of truth; don't `bd import` during normal operation; don't
-> reach for third-party Dolt hosting before trying the default).
+BookCatalog is a modular monolithic REST API built using .NET 10.
 
-## Quick Reference
+Before planning or implementing work, read:
 
-```bash
-bd ready              # Find available work
-bd show <id>          # View issue details
-bd update <id> --claim  # Claim work atomically
-bd close <id>         # Complete work
-bd dolt push          # Push beads data to remote
-```
+- `docs/Requirements.md`
+- `docs/Architecture.md`
 
-## Non-Interactive Shell Commands
+These documents define the business requirements and architectural constraints.
 
-**ALWAYS use non-interactive flags** with file operations to avoid hanging on confirmation prompts.
+Beads is the primary source of truth for implementation tasks, dependencies, progress and task-specific implementation notes.
 
-Shell commands like `cp`, `mv`, and `rm` may be aliased to include `-i` (interactive) mode on some systems, causing the agent to hang indefinitely waiting for y/n input.
+Source code remains the source of truth for the actual implementation.
 
-**Use these forms instead:**
-```bash
-# Force overwrite without prompting
-cp -f source dest           # NOT: cp source dest
-mv -f source dest           # NOT: mv source dest
-rm -f file                  # NOT: rm file
+## 2. General Principles
 
-# For recursive operations
-rm -rf directory            # NOT: rm -r directory
-cp -rf source dest          # NOT: cp -r source dest
-```
+All agents must:
 
-**Other commands that may prompt:**
-- `scp` - use `-o BatchMode=yes` for non-interactive
-- `ssh` - use `-o BatchMode=yes` to fail instead of prompting
-- `apt-get` - use `-y` flag
-- `brew` - use `HOMEBREW_NO_AUTO_UPDATE=1` env var
+- Follow the defined Modular Monolith architecture.
+- Follow SOLID, KISS, DRY and YAGNI principles.
+- Respect module boundaries.
+- Keep implementations simple and maintainable.
+- Avoid speculative abstractions.
+- Work only within the assigned task scope.
+- Use Beads to manage implementation work.
+- Preserve existing developer changes.
 
-<!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:46cd31e7 -->
-## Beads Issue Tracker
+Agents must not independently modify business requirements or architectural decisions.
 
-This project uses **bd (beads)** for issue tracking. Run `bd prime` to see full workflow context and commands.
+## 3. Beads Integration
 
-### Quick Reference
+Use the Beads CLI to manage implementation state.
 
-```bash
-bd ready              # Find available work
-bd show <id>          # View issue details
-bd update <id> --claim  # Claim work
-bd close <id>         # Complete work
-```
+Common commands:
 
-### Rules
+- `bd status` — inspect project progress.
+- `bd ready` — discover available work.
+- `bd list` — inspect existing issues.
+- `bd show ID` — inspect an issue.
+- `bd blocked` — inspect blocked work.
+- `bd update ID --claim` — claim an issue.
+- `bd close ID` — close completed work.
 
-- Use `bd` for ALL task tracking — do NOT use TodoWrite, TaskCreate, or markdown TODO lists
-- Run `bd prime` for detailed command reference and session close protocol
-- Use `bd remember` for persistent knowledge — do NOT use MEMORY.md files
+Use the installed CLI help to verify command syntax when necessary.
 
-**Architecture in one line:** issues live in a local Dolt DB; sync uses `refs/dolt/data` on your git remote; `.beads/issues.jsonl` is a passive export. See https://github.com/gastownhall/beads/blob/main/docs/core-concepts/sync-concepts.md for details and anti-patterns.
+Do not directly modify the Beads database or generated JSONL exports.
 
-## Agent Context Profiles
+Do not maintain a separate implementation backlog in Markdown files.
 
-The managed Beads block is task-tracking guidance, not permission to override repository, user, or orchestrator instructions.
+## 4. Planning Mode
 
-- **Conservative (default)**: Use `bd` for task tracking. Do not run git commits, git pushes, or Dolt remote sync unless explicitly asked. At handoff, report changed files, validation, and suggested next commands.
-- **Minimal**: Keep tool instruction files as pointers to `bd prime`; use the same conservative git policy unless active instructions say otherwise.
-- **Team-maintainer**: Only when the repository explicitly opts in, agents may close beads, run quality gates, commit, and push as part of session close. A current "do not commit" or "do not push" instruction still wins.
+When explicitly instructed to plan the project:
 
-## Session Completion
+1. Analyze the business requirements.
+2. Analyze the software architecture.
+3. Inspect the existing source code.
+4. Inspect existing Beads issues.
+5. Identify missing implementation work.
+6. Create epics for major capabilities.
+7. Decompose epics into small implementation tasks.
+8. Define acceptance criteria.
+9. Assign priorities and labels.
+10. Define parent-child relationships.
+11. Define blocking dependencies.
+12. Verify the resulting dependency graph.
 
-This protocol applies when ending a Beads implementation workflow. It is subordinate to explicit user, repository, and orchestrator instructions.
+Do not create duplicate issues.
 
-1. **File issues for remaining work** - Create beads for anything that needs follow-up
-2. **Run quality gates** (if code changed) - Tests, linters, builds
-3. **Update issue status** - Close finished work, update in-progress items
-4. **Handle git/sync by active profile**:
-   ```bash
-   # Conservative/minimal/default: report status and proposed commands; wait for approval.
-   git status
+Do not implement application code during planning mode.
 
-   # Team-maintainer opt-in only, unless current instructions forbid it:
-   git pull --rebase
-   bd dolt push
-   git push
-   git status
-   ```
-5. **Hand off** - Summarize changes, validation, issue status, and any blocked sync/commit/push step
+Present the resulting plan to the developer and wait for approval.
 
-**Critical rules:**
-- Explicit user or orchestrator instructions override this Beads block.
-- Do not commit or push without clear authority from the active profile or the current user request.
-- If a required sync or push is blocked, stop and report the exact command and error.
-<!-- END BEADS INTEGRATION -->
+## 5. Issue Structure
 
-<!-- BEGIN BEADS CODEX SETUP: generated by bd setup codex -->
-## Beads Issue Tracker
+Every implementation issue should contain:
 
-Use Beads (`bd`) for durable task tracking in repositories that include it. Use the `beads` skill at `.agents/skills/beads/SKILL.md` (project install) or `~/.agents/skills/beads/SKILL.md` (global install) for Beads workflow guidance, then use the `bd` CLI for issue operations.
+- Clear title.
+- Description and objective.
+- Relevant business requirement identifiers.
+- Affected module.
+- Implementation scope.
+- Acceptance criteria.
+- Priority.
+- Relevant dependencies.
+- Architectural constraints where applicable.
 
-### Quick Reference
+Issues should represent focused, independently verifiable units of work.
 
-```bash
-bd ready                # Find available work
-bd show <id>            # View issue details
-bd update <id> --claim  # Claim work
-bd close <id>           # Complete work
-bd prime                # Refresh Beads context
-```
+Avoid issues that require implementing multiple unrelated capabilities.
 
-### Rules
+## 6. Issue Types
 
-- Use `bd` for all task tracking; do not create markdown TODO lists.
-- Run `bd prime` when Beads context is missing or stale. Codex 0.129.0+ can load Beads context automatically through native hooks; use `/hooks` to inspect or toggle them.
-- Keep persistent project memory in Beads via `bd remember`; do not create ad hoc memory files.
+Use appropriate Beads issue types:
 
-**Architecture in one line:** issues live in a local Dolt DB; sync uses `refs/dolt/data` on your git remote; `.beads/issues.jsonl` is a passive export. See https://github.com/gastownhall/beads/blob/main/docs/core-concepts/sync-concepts.md for details and anti-patterns.
-<!-- END BEADS CODEX SETUP -->
+- Epic — major capability or group of related work.
+- Feature — new business functionality.
+- Task — focused implementation work.
+- Bug — incorrect existing behavior.
+- Chore — technical maintenance.
+
+Use parent-child relationships to organize work.
+
+Use blocking dependencies to represent actual implementation prerequisites.
+
+Do not use blocking dependencies merely to express a preferred implementation order.
+
+## 7. Priority Management
+
+Use the following priority convention:
+
+- P0 — critical blocking issue.
+- P1 — essential implementation work.
+- P2 — standard implementation work.
+- P3 — optional improvement.
+- P4 — future backlog.
+
+Do not assign high priority to every issue.
+
+Do not change existing priorities without a documented reason.
+
+## 8. Task Execution Workflow
+
+When instructed to continue implementation:
+
+1. Inspect the current Beads state.
+2. Identify ready implementation issues.
+3. Select the highest-priority suitable issue.
+4. Read its full description and acceptance criteria.
+5. Inspect its dependencies.
+6. Claim the issue.
+7. Verify that the claim succeeded.
+8. Inspect the relevant source code.
+9. Implement only the selected issue.
+10. Build the application.
+11. Manually verify applicable acceptance criteria.
+12. Record implementation and verification results.
+13. Close the issue only if its acceptance criteria are satisfied.
+14. Report the result and stop.
+
+Do not automatically start another implementation issue.
+
+Do not select an epic as an implementation task.
+
+Do not work on blocked issues.
+
+Do not begin implementation before successfully claiming an issue.
+
+## 9. Dependency Management
+
+Before implementing an issue:
+
+- Verify that its blocking dependencies are resolved.
+- Inspect the implementation of relevant completed dependencies.
+- Confirm that required module contracts are available.
+
+If a missing prerequisite is discovered:
+
+- Create or identify an appropriate Beads issue.
+- Establish the necessary blocking dependency.
+- Record why the current issue cannot continue.
+- Stop and report the blocker.
+
+Do not bypass dependencies by implementing unrelated work.
+
+## 10. Discovered Work
+
+If a bug, missing requirement or architectural problem is discovered during implementation:
+
+1. Inspect existing issues to avoid duplicates.
+2. Create a new issue when necessary.
+3. Describe the discovered problem.
+4. Record the issue during which it was discovered.
+5. Add the appropriate relationship or blocking dependency.
+6. Assign a reasonable priority.
+
+Do not silently expand the current task scope.
+
+If the discovered problem prevents completion of the current issue, record it as a blocker.
+
+Otherwise, continue the original task.
+
+## 11. Persistent Implementation Memory
+
+Store relevant task-specific knowledge in Beads.
+
+Examples:
+
+- Implementation decisions.
+- Important technical findings.
+- Failed implementation approaches.
+- Discovered limitations.
+- Relevant source file locations.
+- Verification results.
+- Remaining work.
+- Reasons for blockers.
+
+Before ending a session, ensure that another agent can understand the current state without access to the previous conversation.
+
+Keep notes concise and relevant.
+
+Do not store secrets, credentials or sensitive

@@ -1,0 +1,24 @@
+1.
+"""
+Analyze the current project environment.
+
+Read the project instructions, business requirements and software architecture.
+
+Inspect the current Beads configuration and project state.
+
+Explain:
+
+1. What is the purpose of this application?
+2. What architecture must be followed?
+3. What are the responsibilities of each module?
+4. How should implementation tasks be managed?
+5. What is the expected agent execution workflow?
+6. What actions are prohibited?
+7. What potential inconsistencies or ambiguities exist in the project documentation?
+
+Do not create issues.
+Do not implement code.
+Do not modify any files.
+
+Only analyze and report your findings.
+"""
