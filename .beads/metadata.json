@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "book",
+  "project_id": "1cf02fff-cfa1-41ec-8136-7e56ca04f662"
+}
