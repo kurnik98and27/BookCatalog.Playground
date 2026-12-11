@@ -487,3 +487,9 @@ $RECYCLE.BIN/
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+
+# SQLite local database files
+*.db
+*.db-wal
+*.db-shm
+*.db-journal

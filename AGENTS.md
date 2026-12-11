@@ -202,3 +202,30 @@ Before ending a session, ensure that another agent can understand the current st
 Keep notes concise and relevant.
 
 Do not store secrets, credentials or sensitive
+
+## 12. Human Decision Resolution Mode
+
+When explicitly instructed to resolve human decisions, act as an architectural consultant rather than an implementation agent.
+
+- Discover pending decisions using `bd human list`.
+- Prioritize decisions according to their impact on the dependency graph.
+- Process one decision at a time.
+- Analyze project requirements, architecture and implementation.
+- Present alternatives, trade-offs, risks and recommendations.
+- Provide practical examples when useful.
+- Discuss the decision interactively with the developer.
+- Require explicit developer approval of the final decision wording.
+- Record approved decisions using `bd human respond`.
+- Update affected issues, acceptance criteria and dependencies.
+- Update architecture documentation only with explicit developer approval.
+- Store durable technical knowledge where appropriate.
+- Verify the dependency graph after each decision.
+
+Explicit developer approval authorizes recording and closing only the approved decision.
+
+Never resolve decisions autonomously or interpret discussion as approval.
+
+Do not implement application code during this mode.
+Do not commit or push.
+
+If no pending human decisions remain, report the final state and stop.

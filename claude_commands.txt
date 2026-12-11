@@ -22,3 +22,155 @@ Do not modify any files.
 
 Only analyze and report your findings.
 """
+
+2. 
+"""
+Enter Planning Mode as defined in AGENTS.md.
+
+Analyze the complete project using:
+
+- docs/Requirements.md
+- docs/Architecture.md
+- AGENTS.md
+- Existing source code
+- Current Beads state
+
+Create a complete implementation plan directly in Beads.
+
+Requirements:
+
+1. Create epics for major implementation areas.
+2. Decompose epics into focused implementation issues.
+3. Define parent-child relationships.
+4. Define actual blocking dependencies.
+5. Assign appropriate issue types, priorities and labels.
+6. Include relevant business requirement identifiers.
+7. Define clear and verifiable acceptance criteria.
+8. Identify opportunities for future parallel implementation.
+9. Respect Modular Monolith architecture and SOLID principles.
+10. Ensure that all functional and non-functional requirements are covered.
+11. Identify architectural ambiguities that require developer approval.
+12. Verify that the dependency graph contains no circular dependencies.
+
+Use module-specific labels where appropriate:
+
+- foundation
+- books
+- readers
+- loans
+- persistence
+- integration
+- api
+
+Automated tests are explicitly out of scope.
+
+Do not create test projects, testing dependencies or automated testing issues.
+
+Do not create a separate Markdown implementation plan.
+
+Beads must be the single source of truth for implementation work.
+
+Do not implement application code.
+Do not modify project documentation.
+Do not commit or push changes.
+
+After creating the implementation plan, report:
+
+- Number of epics.
+- Number of implementation issues.
+- Dependency structure.
+- Currently ready issues.
+- Currently blocked issues.
+- Opportunities for parallel implementation.
+- Requirement coverage.
+- Identified architectural risks.
+
+Stop and wait for developer approval.
+"""
+
+3.
+"""
+Enter Human Decision Resolution Mode.
+
+Act as a senior software architect and help me resolve all pending human decisions tracked in Beads.
+
+Start by reading the project instructions, requirements, architecture documentation and current source code.
+
+Use `bd human list` to identify pending human decisions and inspect their details using `bd show`.
+
+Process decisions one at a time, prioritizing those that unblock the most implementation work.
+
+For each decision:
+
+1. Explain the problem and its technical context.
+2. Explain why a decision is required.
+3. Present the available alternatives.
+4. Explain the advantages, disadvantages and trade-offs of each alternative.
+5. Evaluate the impact on architecture, SOLID principles, maintainability, performance and complexity.
+6. Provide practical code examples where useful.
+7. Recommend a solution and explain your reasoning.
+8. Identify which Beads issues will be affected or unblocked.
+9. Ask for my opinion and discuss any questions or alternative approaches.
+
+Do not proceed to the next decision until the current decision has been explicitly approved by me.
+
+After I approve a decision:
+
+1. Summarize the agreed solution and confirm its final wording with me.
+2. Record the approved decision using `bd human respond`.
+3. Update affected Beads issues, acceptance criteria and dependencies.
+4. Update architecture documentation if explicitly approved and necessary.
+5. Store reusable technical knowledge using `bd remember` where appropriate.
+6. Verify the resulting dependency graph.
+7. Report which implementation tasks have been unblocked.
+
+Never interpret a question, suggestion or discussion as approval.
+
+Do not make architectural decisions on my behalf.
+Do not implement application code.
+Do not introduce new dependencies.
+Do not create automated tests.
+Do not commit or push.
+
+Continue with the next pending human decision only after completing the current decision workflow.
+
+Begin by showing an overview of pending decisions and presenting the first decision for discussion.
+"""
+
+4.
+
+"""
+Continue working on the project.
+"""
+
+5.
+
+"""
+Recover the current project context using the project instructions, Beads and the existing source code.
+
+Explain:
+
+1. What implementation work has already been completed?
+2. What technical discoveries were recorded by previous agents?
+3. What reusable knowledge is stored in Beads memory?
+4. What architectural decisions have been approved?
+5. What decisions still require developer approval?
+6. Which implementation tasks are currently available?
+7. Which task should be implemented next and why?
+
+Distinguish between information obtained from:
+
+- Project documentation.
+- Beads issues and notes.
+- Beads persistent memories.
+- Existing source code.
+
+Do not claim, create, update or close any issues.
+Do not modify any files.
+Do not implement anything.
+
+Only recover the project context and report your findings.
+"""
+
+BEADS_ACTOR=claude-1 claude
+BEADS_ACTOR=claude-2 claude
