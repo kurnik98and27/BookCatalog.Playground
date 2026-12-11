@@ -171,6 +171,3 @@ Do not implement anything.
 
 Only recover the project context and report your findings.
 """
-
-BEADS_ACTOR=claude-1 claude
-BEADS_ACTOR=claude-2 claude

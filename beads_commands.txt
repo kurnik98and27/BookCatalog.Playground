@@ -1,0 +1,51 @@
+bd version
+bd init --prefix book (inicializace s prefixem nazvu tasku book [muze byt libovolne] )
+bd config set agent.profile conservative (zadne commity a pushs)
+bd setup claude (propojeni s claudem)​
+
+bd setup claude –check (overeni, zda probehlo spravne propojeni)
+
+bd prime (vygeneruje kontext pro agenta), bd status, bd list​
+
+bd ready (tasky pripravene k implementaci)​
+
+bd blocked (tasky blokovane jinymi tasky, nelze implementovat dokud není vyresena blokace)​
+
+bd show ID (ukaze detail ukolu)​
+
+bd create "Implement Books persistence" \​
+  --type task \​
+  --priority 1 \​
+  --labels books,persistence \​
+  --description "Implement Book entity and DbContext." \​
+  --acceptance "Application builds and persistence works."​
+
+bd update ID –claim (prevezme task k implemntaci)​
+
+bd close ID ​
+
+bd dep add ID BLOCKER_ID (zablokuje task)​
+
+bd dep cycles​
+
+bd human list​
+
+bd human respond ID --response ""​
+
+bd remember​
+
+bd memories​
+
+​BEADS_ACTOR=claude-1 claude
+BEADS_ACTOR=claude-2 claude
+​
+
+​
+
+​
+
+​
+
+​
+
+​
